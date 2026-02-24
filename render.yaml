@@ -1,0 +1,15 @@
+services:
+  - type: worker
+    name: nova-telegram-bot-v2
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: python bot.py
+    disk:
+      name: nova-db
+      mountPath: /opt/render/project/src
+      sizeGB: 1
+    envVars:
+      - key: TELEGRAM_TOKEN
+        sync: false
+      - key: ANTHROPIC_API_KEY
+        sync: false
